@@ -1,0 +1,28 @@
+[Info]
+name        = "Yuri Sakazaki"
+displayname = "Yuri"
+author      = "Ehnyd"
+pal.defaults= 4,1
+; For 16:9 (384x224), uncomment: localcoord = 384,224
+
+[Files]
+cmd     = SFZ_Yuri.cmd
+cns     = SFZ_Yuri.cns
+st      = SFZ_Yuri.cns
+st2     = 320.cns
+stcommon= common1.cns
+sprite  = SFZ_Yuri.sff
+anim    = SFZ_Yuri.air
+sound   = SFZ_Yuri.snd
+pal1    = Pals/Z-ISM2.act
+pal2    = Pals/X-ISM2.act
+pal3    = Pals/V-ISM2.act
+pal4    = Pals/Z-ISM1.act
+pal5    = Pals/X-ISM1.act
+pal6    = Pals/V-ISM1.act
+pal7    = Pals/Z-ISM4.act
+pal8    = Pals/X-ISM4.act
+pal9    = Pals/V-ISM4.act
+pal10   = Pals/Z-ISM3.act
+pal11   = Pals/X-ISM3.act
+pal12   = Pals/V-ISM3.act

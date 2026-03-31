@@ -1,0 +1,812 @@
+;===========================================================================
+; Winner Pos
+;===========================================================================
+[Statedef 180]
+type = S
+
+[State 180, 1]
+type = VarRandom
+trigger1 = 1
+v = 1
+range = 1,4
+
+[State 180, 2] ;Choose win 1
+type = VarSet
+trigger1 = Command = "hold_x"
+v = 1
+value = 1
+
+[State 180, 3] ;Choose win 2
+type = VarSet
+trigger1 = Command = "hold_a"
+v = 1
+value = 1
+
+[State 180, 4] ;Choose win 3
+type = VarSet
+trigger1 = Command = "hold_y"
+v = 1
+value = 2
+
+[State 180, 4] ;Choose win 4
+type = VarSet
+trigger1 = Command = "hold_b"
+v = 1
+value = 2
+
+[State 180, 4] ;Choose win 5
+type = VarSet
+trigger1 = Command = "hold_z"
+v = 1
+value = 3
+
+[State 180, 4] ;Choose win 6
+type = VarSet
+trigger1 = Command = "hold_c"
+v = 1
+value = 3
+
+[State 180, 4] ;Choose win 6
+type = VarSet
+trigger1 = Command = "hold_s"
+v = 1
+value = 4
+
+[State 180, 2]
+type = ChangeState
+trigger1 = Var(1) = 1
+value = 181
+
+[State 180, 3]
+type = ChangeState
+trigger1 = Var(1) = 2
+value = 182
+
+[State 180, 4]
+type = ChangeState
+trigger1 = var(1) = 3
+value = 183
+
+[State 180, 4]
+type = ChangeState
+trigger1 = var(1) = 4
+value = 184
+
+; Win 1: relaxed, Dan-style pose
+[Statedef 181]
+type = S
+physics = S
+anim = 181
+ctrl = 0
+
+[State 181, Snd]
+type = playsnd
+trigger1 = animelem = 14
+value = 181,0
+
+[State 181, Snd]
+type = playsnd
+trigger1 = animelem = 20
+value = 1,0
+
+[State 1100, 1]
+type = RemoveExplod
+trigger1 = time = 0
+ID = 6000
+[State 1100, 1]
+type = RemoveExplod
+trigger1 = time = 0
+ID = 6010
+[State 1100, 1]
+type = RemoveExplod
+trigger1 = time = 0
+ID = 6020
+
+[State 181, Win duration]
+type = AssertSpecial
+triggerall = Teammode!= Simul
+trigger1 = time = [0,250]
+flag = roundnotover
+[State 181, Win duration]
+type = AssertSpecial
+triggerall = Teammode = Simul
+trigger1 = time = [0,200]
+flag = roundnotover
+
+; Win pose finish starter
+[State 181, 4]
+type = AssertSpecial
+triggerall = Matchover
+trigger1 = time = [220,710]
+flag = roundnotover
+
+[State 181, 7]; Stop Music
+type = AssertSpecial
+trigger1 = Matchover && time > 220
+flag = NoMusic
+
+[State 181, 17]; Win BGM
+type = PlaySnd
+triggerall = MatchOver
+trigger1 = time = 221
+value = s2,6
+loop = 1
+
+[State 181, 8]; Franjas negras
+type = Explod
+trigger1 = time = 220 && MatchOver
+anim = 9501
+pos = 0,0
+postype = left
+sprpriority = 6
+ownpal = 1
+removetime = 999999
+
+[State 181, 8]; Mensajes Random (Data)
+type =  Explod
+trigger1 = time = 220 && MatchOver
+anim = 9511+(random%3)
+pos = 0,0
+postype = left
+sprpriority = 9
+ownpal = 1
+removetime = 999999
+
+[State 181, 8]; Winner (Chara)
+type =  Explod
+trigger1 = time = 220 && MatchOver
+anim = 9500
+pos = 0,0
+postype = left
+sprpriority = 9
+ownpal = 1
+removetime = 999999
+
+[State 181, 8]; Portrait (Chara)
+type = Explod
+trigger1 = time = 230 && MatchOver
+anim = 9510
+pos = 0,0
+postype = left
+sprpriority = 5
+ownpal = 1
+removetime = 999999
+
+[State 181, 8]; Dialogos (Chara)
+type = Explod
+trigger1 = time = 250 && MatchOver
+anim = 9401+(random%5)
+pos = 0,0
+postype = left
+sprpriority = 9
+ownpal = 1
+removetime = 999999
+
+[State 181, 16]; Essential for this to work
+type = AssertSpecial
+trigger1 = MatchOver = 1 && time >= 220
+flag = nobardisplay
+flag2 = noFG
+
+; Win 2: V-sign
+[Statedef 182]
+type = S
+physics = S
+anim = 182
+ctrl = 0
+
+[State 182, Snd]
+type = playsnd
+trigger1 = animelem = 17
+value = 182,0
+
+[State 1100, 1]
+type = RemoveExplod
+trigger1 = time = 0
+ID = 6000
+[State 1100, 1]
+type = RemoveExplod
+trigger1 = time = 0
+ID = 6010
+[State 1100, 1]
+type = RemoveExplod
+trigger1 = time = 0
+ID = 6020
+
+[State 181, Win duration]
+type = AssertSpecial
+triggerall = Teammode!= Simul
+trigger1 = time = [0,250]
+flag = roundnotover
+[State 181, Win duration]
+type = AssertSpecial
+triggerall = Teammode = Simul
+trigger1 = time = [0,200]
+flag = roundnotover
+
+; Win pose finish starter
+[State 181, 4]
+type = AssertSpecial
+triggerall = Matchover
+trigger1 = time = [220,710]
+flag = roundnotover
+
+[State 181, 7]; Stop Music
+type = AssertSpecial
+trigger1 = Matchover && time > 220
+flag = NoMusic
+
+[State 181, 17]; Win BGM
+type = PlaySnd
+triggerall = MatchOver
+trigger1 = time = 221
+value = s2,6
+loop = 1
+
+[State 181, 8]; Franjas negras
+type = Explod
+trigger1 = time = 220 && MatchOver
+anim = 9501
+pos = 0,0
+postype = left
+sprpriority = 6
+ownpal = 1
+removetime = 999999
+
+[State 181, 8]; Mensajes Random (Data)
+type =  Explod
+trigger1 = time = 220 && MatchOver
+anim = 9511+(random%3)
+pos = 0,0
+postype = left
+sprpriority = 9
+ownpal = 1
+removetime = 999999
+
+[State 181, 8]; Winner (Chara)
+type =  Explod
+trigger1 = time = 220 && MatchOver
+anim = 9500
+pos = 0,0
+postype = left
+sprpriority = 9
+ownpal = 1
+removetime = 999999
+
+[State 181, 8]; Portrait (Chara)
+type = Explod
+trigger1 = time = 230 && MatchOver
+anim = 9510
+pos = 0,0
+postype = left
+sprpriority = 5
+ownpal = 1
+removetime = 999999
+
+[State 181, 8]; Dialogos (Chara)
+type = Explod
+trigger1 = time = 250 && MatchOver
+anim = 9401+(random%5)
+pos = 0,0
+postype = left
+sprpriority = 9
+ownpal = 1
+removetime = 999999
+
+[State 181, 16]; Essential for this to work
+type = AssertSpecial
+trigger1 = MatchOver = 1 && time >= 220
+flag = nobardisplay
+flag2 = noFG
+
+; Win 3: wardrobe slip
+[Statedef 183]
+type = S
+physics = S
+anim = 183
+ctrl = 0
+
+[State 181, Snd]
+type = playsnd
+trigger1 = animelem = 19
+value = 183,1
+
+[State 1100, 1]
+type = RemoveExplod
+trigger1 = time = 0
+ID = 6000
+[State 1100, 1]
+type = RemoveExplod
+trigger1 = time = 0
+ID = 6010
+[State 1100, 1]
+type = RemoveExplod
+trigger1 = time = 0
+ID = 6020
+
+[State 181, Win duration]
+type = AssertSpecial
+triggerall = Teammode!= Simul
+trigger1 = time = [0,250]
+flag = roundnotover
+[State 181, Win duration]
+type = AssertSpecial
+triggerall = Teammode = Simul
+trigger1 = time = [0,200]
+flag = roundnotover
+
+; Win pose finish starter
+[State 181, 4]
+type = AssertSpecial
+triggerall = Matchover
+trigger1 = time = [220,710]
+flag = roundnotover
+
+[State 181, 7]; Stop Music
+type = AssertSpecial
+trigger1 = Matchover && time > 220
+flag = NoMusic
+
+[State 181, 17]; Win BGM
+type = PlaySnd
+triggerall = MatchOver
+trigger1 = time = 221
+value = s2,6
+loop = 1
+
+[State 181, 8]; Franjas negras
+type = Explod
+trigger1 = time = 220 && MatchOver
+anim = 9501
+pos = 0,0
+postype = left
+sprpriority = 6
+ownpal = 1
+removetime = 999999
+
+[State 181, 8]; Mensajes Random (Data)
+type =  Explod
+trigger1 = time = 220 && MatchOver
+anim = 9511+(random%3)
+pos = 0,0
+postype = left
+sprpriority = 9
+ownpal = 1
+removetime = 999999
+
+[State 181, 8]; Winner (Chara)
+type =  Explod
+trigger1 = time = 220 && MatchOver
+anim = 9500
+pos = 0,0
+postype = left
+sprpriority = 9
+ownpal = 1
+removetime = 999999
+
+[State 181, 8]; Portrait (Chara)
+type = Explod
+trigger1 = time = 230 && MatchOver
+anim = 9510
+pos = 0,0
+postype = left
+sprpriority = 5
+ownpal = 1
+removetime = 999999
+
+[State 181, 8]; Dialogos (Chara)
+type = Explod
+trigger1 = time = 250 && MatchOver
+anim = 9401+(random%5)
+pos = 0,0
+postype = left
+sprpriority = 9
+ownpal = 1
+removetime = 999999
+
+[State 181, 16]; Essential for this to work
+type = AssertSpecial
+trigger1 = MatchOver = 1 && time >= 220
+flag = nobardisplay
+flag2 = noFG
+
+; Win 4: Dan-style pose
+[Statedef 184]
+type = S
+physics = S
+anim = 184
+ctrl = 0
+
+[State 184, Snd]
+type = playsnd
+trigger1 = animelem = 3
+value = 183,0
+
+[State 1100, 1]
+type = RemoveExplod
+trigger1 = time = 0
+ID = 6000
+[State 1100, 1]
+type = RemoveExplod
+trigger1 = time = 0
+ID = 6010
+[State 1100, 1]
+type = RemoveExplod
+trigger1 = time = 0
+ID = 6020
+
+[State 181, Win duration]
+type = AssertSpecial
+triggerall = Teammode!= Simul
+trigger1 = time = [0,250]
+flag = roundnotover
+[State 181, Win duration]
+type = AssertSpecial
+triggerall = Teammode = Simul
+trigger1 = time = [0,200]
+flag = roundnotover
+
+; Win pose finish starter
+[State 181, 4]
+type = AssertSpecial
+triggerall = Matchover
+trigger1 = time = [220,710]
+flag = roundnotover
+
+[State 181, 7]; Stop Music
+type = AssertSpecial
+trigger1 = Matchover && time > 220
+flag = NoMusic
+
+[State 181, 17]; Win BGM
+type = PlaySnd
+triggerall = MatchOver
+trigger1 = time = 221
+value = s2,6
+loop = 1
+
+[State 181, 8]; Franjas negras
+type = Explod
+trigger1 = time = 220 && MatchOver
+anim = 9501
+pos = 0,0
+postype = left
+sprpriority = 6
+ownpal = 1
+removetime = 999999
+
+[State 181, 8]; Mensajes Random (Data)
+type =  Explod
+trigger1 = time = 220 && MatchOver
+anim = 9511+(random%1)
+pos = 0,0
+postype = left
+sprpriority = 9
+ownpal = 1
+removetime = 999999
+
+[State 181, 8]; Winner (Chara)
+type =  Explod
+trigger1 = time = 220 && MatchOver
+anim = 9500
+pos = 0,0
+postype = left
+sprpriority = 9
+ownpal = 1
+removetime = 999999
+
+[State 181, 8]; Portrait (Chara)
+type = Explod
+trigger1 = time = 230 && MatchOver
+anim = 9510
+pos = 0,0
+postype = left
+sprpriority = 5
+ownpal = 1
+removetime = 999999
+
+[State 181, 8]; Dialogos (Chara)
+type = Explod
+trigger1 = time = 250 && MatchOver
+anim = 9401+(random%5)
+pos = 0,0
+postype = left
+sprpriority = 9
+ownpal = 1
+removetime = 999999
+
+[State 181, 16]; Essential for this to work
+type = AssertSpecial
+trigger1 = MatchOver = 1 && time >= 220
+flag = nobardisplay
+flag2 = noFG
+
+;===========================================================================
+; States -2
+;===========================================================================
+;---------------------------------------------------------------------------
+[Statedef -2]
+;---------------------------------------------------------------------------
+;---------------------------------------------------------------------------
+[State -2, Valor barra defensa]
+type = VarRangeSet
+trigger1 = roundstate = [0,1]
+trigger2 = Ctrl = 0 && (Anim = [0,1]) && MoveType != H
+first = 12
+last = 13
+value = 50
+
+; fix
+[State -2, Guard Points Recover]
+type = varadd
+triggerall = var(12) < var(13)
+trigger1 = gametime%50 = 1 && movetype = I
+trigger2 = gametime%40 = 1 && movetype = A
+v = 12
+value = 1
+
+[State -3, Display Guard Points]
+type = displaytoclipboard
+trigger1 = 1
+text = "guard = %d"
+params = var(12)
+
+[State -3, GetHit Snd]
+type = playsnd
+triggerall = alive && time = 1
+triggerall = stateno = 5000 || stateno = 5010
+trigger1 = gethitvar(animtype) >= 2 && random < 500
+trigger2 = gethitvar(animtype) = 1 && random < 375
+trigger3 = gethitvar(animtype) = 0 && random < 250
+value = 5000, (random % 3)
+channel = 0
+ignorehitpause = 1
+
+[State -3, GetHit Snd]
+type = playsnd
+triggerall = alive && time = 1
+trigger1 = (stateno = 5000 || stateno = 5010) && numenemy
+trigger1 = gethitvar(fall) || (enemynear, hitdefattr = SCA, SA, HA)
+trigger2 = (stateno = 5020 || stateno = 5070 || stateno = 5080)
+trigger3 = (stateno = 5050 || stateno = 5100) && (prevstateno != [5000, 5199])
+value = 5000, (random % 3)
+channel = 0
+ignorehitpause = 1
+
+[State -3, Cheap KO]
+type = changestate
+trigger1 = !alive && (stateno = [5000, 5010])
+trigger1 = (prevstateno = [130, 131]) || (prevstateno = [140, 141]) || (prevstateno = [150, 153])
+value = 5130
+ignorehitpause = 1
+
+[State -3, KO Snd]
+type = assertspecial
+trigger1 = (stateno = [5000, 5010])
+trigger1 = (prevstateno = [130, 131]) || (prevstateno = [140, 141]) || (prevstateno = [150, 153])
+flag = nokosnd
+ignorehitpause = 1
+
+;---------------------------------------------------------------------------
+[State 1100, 1]
+type = RemoveExplod
+trigger1 = StateNo != 3030
+ID = 3030
+
+;===========================================================================
+; -3
+;===========================================================================
+[Statedef -3]
+;---------------------------------------------------------------------------
+[State A, Golpes 1]
+type = Explod
+triggerall = enemy, statetype != C
+trigger1 = anim = 1100 && Movehit = 1
+trigger2 = anim = 1101 && Movehit = 1
+trigger3 = anim = 1110 && Movehit = 1
+trigger4 = anim = 1120 && Movehit = 1
+trigger5 = anim = 1130 && Movehit = 1
+trigger6 = anim = 1140 && Movehit = 1
+trigger7 = anim = 1200 && Movehit = 1
+trigger8 = anim = 1201 && Movehit = 1
+trigger9 = anim = 1202 && Movehit = 1
+trigger10 = anim = 3210 && Movehit = 1
+trigger11 = anim = 3215 && Movehit = 1
+trigger12 = anim = 3230 && Movehit = 1
+anim = 8170
+SprPriority = -5
+ownpal = 1
+facing = -1
+postype = p2
+persistent = 0
+ignorepausetime = 1
+pos = -40,0+(enemy,Const(Size.Head.Pos.Y))
+vel = 0,0
+[State A, Golpes 2]
+type = Explod
+triggerall = enemy, statetype = C
+trigger1 = anim = 1100 && Movehit = 1
+trigger2 = anim = 1101 && Movehit = 1
+trigger3 = anim = 1110 && Movehit = 1
+trigger4 = anim = 1120 && Movehit = 1
+trigger5 = anim = 1130 && Movehit = 1
+trigger6 = anim = 1140 && Movehit = 1
+trigger7 = anim = 1200 && Movehit = 1
+trigger8 = anim = 1201 && Movehit = 1
+trigger9 = anim = 1202 && Movehit = 1
+trigger10 = anim = 3210 && Movehit = 1
+trigger11 = anim = 3215 && Movehit = 1
+trigger12 = anim = 3230 && Movehit = 1
+anim = 8170
+SprPriority = -5
+ownpal = 1
+facing = -1
+postype = p2
+persistent = 0
+ignorepausetime = 1
+pos = -40,0+(enemy,Const(Size.Mid.Pos.Y))
+vel = 0,0
+
+[State B, Projectiles 1]
+type = Explod
+triggerall = enemy, statetype != C
+trigger1 = Projhittime(1000) >= 0 && Projhittime(1000) <= 1
+trigger2 = Projhittime(3050) >= 0 && Projhittime(3050) <= 1
+anim = 8170
+SprPriority = -5
+ownpal = 1
+facing = -1
+postype = p2
+persistent = 0
+ignorepausetime = 1
+pos = -40,0+(enemy,Const(Size.head.Pos.Y))
+vel = 0,0
+[State B, Projectiles 2]
+type = Explod
+triggerall = enemy, statetype = C
+trigger1 = Projhittime(1000) >= 0 && Projhittime(1000) <= 1
+trigger2 = Projhittime(3050) >= 0 && Projhittime(3050) <= 1
+anim = 8170
+SprPriority = -5
+ownpal = 1
+facing = -1
+postype = p2
+persistent = 0
+ignorepausetime = 1
+pos = -40,0+(enemy,Const(Size.Mid.Pos.Y))
+vel = 0,0
+
+;---------------------------------------------------------------------------
+;---------------------------------------------------------------------------
+; SCF explod finish
+[State -3, AssertSpecial]
+type = AssertSpecial
+triggerall = 1
+trigger1 = NumExplod(6000) = 1
+trigger2 = NumExplod(6010) = 1
+trigger3 = NumExplod(6020) = 1
+flag = NoBarDisplay
+flag2 = NoBG
+flag3 = NoFG
+ignorehitpause = 1
+
+[State -3, AssertSpecial]
+type = AssertSpecial
+triggerall = 1
+trigger1 = NumExplod(6000) = 1
+trigger2 = NumExplod(6010) = 1
+trigger3 = NumExplod(6020) = 1
+flag = NoMusic
+ignorehitpause = 1
+
+; Haoh Shohoken (horizontal)
+[State 3101, Projectile SCF L]
+type = Explod
+trigger1 = WinKO = 1 && NumExplod(6000) = 0
+trigger1 = ProjContact3050 = 1
+triggerall = Facing = 1
+anim = 6000
+id = 6000
+postype = Left
+pos = 0,0
+bindtime = -1
+sprpriority = -6
+ownpal = 1
+removetime = 350
+persistent = 0
+ignorehitpause = 1
+[State 3101, Projectile SCF R]
+type = Explod
+trigger1 = WinKO = 1 && NumExplod(6000) = 0
+trigger1 = ProjContact3050 = 1
+triggerall = Facing = -1
+persistent = 0
+anim = 6000
+ID = 6000
+pos = 0,0
+postype = Right
+sprpriority = -3
+bindtime = -1
+ownpal = 1
+facing = -1
+ignorehitpause = 1
+removetime = 380
+
+; Various kicks
+[State -2,Explod Win CenterL]
+type = Explod
+triggerall = Facing = 1
+triggerall = MoveType != H
+triggerall = Win && !WinTime
+triggerall = MoveContact
+triggerall = NumExplod(6010) = 0
+trigger1 = StateNo = 3205 || StateNo = 3215 || StateNo = 3230
+persistent = 0
+anim = 6010
+ID = 6010
+pos = 0,0
+postype = Left
+sprpriority = -3
+bindtime = -1
+ownpal = 1
+ignorehitpause = 1
+removetime = 380
+[State -2,Explod Win CenterR]
+type = Explod
+triggerall = Facing = -1
+triggerall = MoveType != H
+triggerall = Win && !WinTime
+triggerall = MoveContact
+triggerall = NumExplod(6010) = 0
+trigger1 = StateNo = 3205 || StateNo = 3215 || StateNo = 3230
+persistent = 0
+anim = 6010
+ID = 6010
+pos = 0,0
+postype = Right
+facing = -1
+sprpriority = -3
+bindtime = -1
+ownpal = 1
+ignorehitpause = 1
+removetime = 380
+
+; Yuri Goku Satsu
+[State 3101, ShunGoku1]
+type = Explod
+triggerall = NumExplod(6020) = 0
+trigger1 = WinKO = 1
+trigger1 = StateNo = 3316
+anim = 6020
+id = 6020
+postype = Left
+pos = 0,0
+bindtime = -1
+sprpriority = -5
+scale = 1,1
+ownpal = 1
+removetime = 350
+persistent = 0
+ignorehitpause = 1
+
+; SCF helper
+[State -2,Helper]
+type = Helper
+triggerall = NumHelper(10010) = 0
+trigger1 = NumExplod(6000) = 1
+trigger2 = NumExplod(6010) = 1
+trigger3 = NumExplod(6020) = 1
+helpertype = normal
+name = "Dummy"
+ID = 10010
+pos = 0, 0
+postype = P1
+facing = 1
+stateno = 10010
+keyctrl = 0
+ownpal = 1
+ignorehitpause = 1
+
+;===========================================================================
+;						    E N D   O F   F I L E .
+;===========================================================================
